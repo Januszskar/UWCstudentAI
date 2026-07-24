@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Diving — Focused &amp; Deep Thinking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --surface:#EDE4D0;
+    --transition:#3E5A46;
+    --deep:#12261C;
+    --ochre:#C97B3D;
+    --ochre-soft:#E3A567;
+    --parchment:#F5EEDC;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Source Serif 4',serif;color:#1D2A20;line-height:1.65;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 28px;}
+
+  .zone{padding:70px 0 90px;}
+  .zone-surface{background:var(--surface);color:#1D2A20;}
+  .zone-transition{background:var(--transition);color:#EDE7D6;}
+  .zone-deep{background:var(--deep);color:#DCE6DC;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;
+    text-transform:uppercase;margin-bottom:16px;
+  }
+  .zone-surface .eyebrow{color:var(--ochre);}
+  .zone-transition .eyebrow{color:var(--ochre-soft);}
+  .zone-deep .eyebrow{color:var(--ochre-soft);}
+
+  h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(36px,6vw,58px);margin:0 0 18px;line-height:1.05;}
+  h2.section-title{font-family:'Fraunces',serif;font-weight:700;font-size:28px;margin:0 0 18px;}
+  p.lede{font-size:19px;max-width:560px;}
+  p{font-size:16.5px;}
+
+  .depth-marker{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;
+    border:1px solid currentColor;border-radius:20px;padding:3px 12px;margin-bottom:14px;
+  }
+
+  .thinker{
+    display:flex;gap:22px;background:var(--parchment);color:#1D2A20;
+    border-left:5px solid var(--ochre);padding:24px 26px;margin-top:34px;
+  }
+  .thinker-portrait{
+    flex:0 0 78px;width:78px;height:78px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--ochre-soft), var(--transition) 85%);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:'Fraunces',serif;font-size:26px;font-weight:700;flex-shrink:0;
+  }
+  .thinker h3{font-family:'Fraunces',serif;margin:0 0 2px;font-size:20px;}
+  .thinker .dates{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--transition);margin-bottom:8px;}
+  .thinker p{font-size:14.5px;margin:0 0 8px;}
+  .thinker blockquote{font-style:italic;font-size:14.5px;margin:0;border-left:2px solid var(--ochre);padding-left:10px;}
+
+  .callout{background:rgba(0,0,0,0.04);border-radius:6px;padding:20px 22px;margin-top:20px;}
+  .zone-transition .callout{background:rgba(255,255,255,0.08);}
+  .zone-deep .callout{background:rgba(255,255,255,0.06);}
+
+  /* TOOL */
+  .gauge-shell{margin-top:10px;}
+  .gauge-step{
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:8px;padding:22px 24px;margin-top:20px;
+    background:rgba(255,255,255,0.05);
+  }
+  .zone-surface .gauge-step{border-color:rgba(0,0,0,0.15);background:rgba(0,0,0,0.03);}
+  .gauge-step h4{font-family:'Fraunces',serif;font-size:18px;margin:0 0 6px;}
+  .gauge-step .prompt-text{font-size:14px;font-style:italic;opacity:.85;margin:0 0 12px;}
+  textarea{
+    width:100%;min-height:80px;border-radius:6px;padding:12px 14px;
+    font-family:'Source Serif 4',serif;font-size:14.5px;resize:vertical;
+    border:1px solid rgba(255,255,255,0.25);background:rgba(0,0,0,0.25);color:#EDE7D6;
+  }
+  .zone-surface textarea{background:#fff;color:#1D2A20;border:1px solid #C9BC98;}
+  textarea::placeholder{opacity:.55;}
+  textarea:focus{outline:2px solid var(--ochre-soft);}
+
+  .btn-row{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;}
+  button{
+    font-family:'IBM Plex Mono',monospace;font-size:13px;border:none;border-radius:6px;
+    padding:12px 20px;cursor:pointer;
+  }
+  .btn-primary{background:var(--ochre);color:#12261C;font-weight:700;}
+  .btn-secondary{background:transparent;color:inherit;border:1px solid currentColor;opacity:.8;}
+
+  .artifact-preview{
+    display:none;margin-top:20px;background:var(--parchment);color:#1D2A20;
+    border-radius:8px;padding:20px 22px;font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;white-space:pre-wrap;line-height:1.7;
+  }
+
+  .depth-scale{
+    position:relative;width:6px;background:linear-gradient(180deg,#EDE4D0,#3E5A46,#12261C);
+    border-radius:4px;margin:0 auto;
+  }
+
+  footer{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8FA394;padding:50px 0;background:var(--deep);}
+</style>
+</head>
+<body>
+
+<div class="zone zone-surface">
+  <div class="wrap">
+    <div class="eyebrow">Tutorial 3 · Human Capacity: Focused &amp; Deep Thinking</div>
+    <h1>Deep Diving</h1>
+    <p class="lede">The ease of AI can pull you into shallow, distracted skimming. Some questions only give up their answers to someone willing to disconnect and go under.</p>
+
+    <div class="thinker">
+      <div class="thinker-portrait">SM</div>
+      <div>
+        <h3>S.E.K. Mqhayi</h3>
+        <div class="dates">1875 – 1945 · Poet, historian, "Father of Xhosa poetry"</div>
+        <p>Trained as a teacher, Mqhayi left the classroom because he refused to teach the official, flattened version of African history in the textbooks. He devoted himself instead to the demanding, unhurried work of the <em>imbongi</em> — the Xhosa praise-poet — mastering an oral tradition that rewards years of close attention to language, lineage, and memory.</p>
+        <blockquote>Some truths are only reached by those willing to sit with a subject long after the quick answer has been given.</blockquote>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="zone zone-transition">
+  <div class="wrap">
+    <span class="depth-marker">THE TRANSITION ZONE</span>
+    <h2 class="section-title">Why this matters</h2>
+    <div class="callout">
+      <p style="margin:0 0 12px;">Mqhayi's mastery didn't come from summarising Xhosa history — it came from years of sustained immersion in it, to the point where he could stand and compose complex praise poetry live, from memory. That kind of depth can't be outsourced.</p>
+      <p style="margin:0;">AI is an excellent snorkel: fast, useful for scanning what's beneath the surface of a topic. But if you never take the snorkel off, you never actually dive. Original insight, real synthesis, and ideas you'll still remember in a year all live in the deep zone — the place AI can point you toward, but can't go for you.</p>
+    </div>
+  </div>
+</div>
+
+<div class="zone zone-deep">
+  <div class="wrap">
+    <span class="depth-marker">THE DEEP ZONE</span>
+    <h2 class="section-title">Try it: The Depth Gauge</h2>
+    <p style="max-width:600px;opacity:.85;">Pick a topic you're currently studying or writing about. Work through the three zones below in order. The third step has one rule: AI off.</p>
+
+    <div class="gauge-shell">
+      <div class="gauge-step">
+        <h4>1 · Surface Zone (Human + AI)</h4>
+        <p class="prompt-text">Prompt the AI for a summary. What are the top 3 surface-level facts it gives you?</p>
+        <textarea placeholder="Notes..."></textarea>
+      </div>
+      <div class="gauge-step">
+        <h4>2 · Transition Zone (Human + AI + critical thinking)</h4>
+        <p class="prompt-text">Put on your snorkel. Ask the AI for a counter-argument or a specific complicating detail. What did you find that wasn't obvious from the surface?</p>
+        <textarea placeholder="Notes..."></textarea>
+      </div>
+      <div class="gauge-step">
+        <h4>3 · Deep Zone (Human only — AI off)</h4>
+        <p class="prompt-text">Disconnect. Close the AI tool. Write a short paragraph synthesising what you've learned, in your own words, with your own thinking.</p>
+        <textarea placeholder="Your own thinking, unassisted..." style="min-height:120px;"></textarea>
+      </div>
+      <div class="gauge-step">
+        <h4>Reflection</h4>
+        <p class="prompt-text">Compare your Deep Zone paragraph to the Surface Zone summary. What did you discover by doing the hard work yourself?</p>
+        <textarea placeholder="Notes..."></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="buildArtifact()">Compile my dive log</button>
+      <button class="btn-secondary" onclick="clearAll()">Clear all fields</button>
+    </div>
+    <div class="artifact-preview" id="artifact"></div>
+  </div>
+</div>
+
+<footer>Human Wisdom for the Age of AI · UWC Edition · Tutorial 3 of 6</footer>
+
+<script>
+function buildArtifact(){
+  const boxes = document.querySelectorAll('.gauge-step textarea');
+  const labels = ['SURFACE ZONE (Human + AI)','TRANSITION ZONE (Human + AI + critical thinking)','DEEP ZONE (Human only — AI off)','REFLECTION'];
+  let out = "THE DEPTH GAUGE — dive log\n" + "=".repeat(34) + "\n\n";
+  boxes.forEach((t,i)=>{ out += labels[i] + "\n" + (t.value.trim() || "(not yet completed)") + "\n\n"; });
+  const box = document.getElementById('artifact');
+  box.style.display='block';
+  box.textContent = out;
+}
+function clearAll(){
+  document.querySelectorAll('.gauge-step textarea').forEach(t=>t.value='');
+  document.getElementById('artifact').style.display='none';
+}
+</script>
+
+</body>
+</html>

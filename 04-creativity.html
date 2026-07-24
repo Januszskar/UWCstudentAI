@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Creative Kitchen — Creativity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --aubergine:#3F2142;
+    --spice:#C1622B;
+    --mustard:#E0A63A;
+    --cream:#FAF3E7;
+    --ink:#2A1B2C;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:'Source Serif 4',serif;line-height:1.62;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 28px 100px;}
+
+  .border-strip{height:14px;background:repeating-linear-gradient(45deg,var(--spice) 0 10px,var(--mustard) 10px 20px);}
+
+  .hero{background:var(--aubergine);color:var(--cream);padding:64px 28px 60px;text-align:center;}
+  .hero-inner{max-width:720px;margin:0 auto;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mustard);margin-bottom:16px;}
+  h1{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(38px,7vw,62px);margin:0 0 18px;}
+  .hero p.lede{font-size:18.5px;color:#E7D9E9;max-width:520px;margin:0 auto;}
+
+  .thinker{
+    display:flex;gap:22px;background:#fff;border:1px solid #E4D3B8;
+    border-left:5px solid var(--spice);padding:24px 26px;margin:-40px auto 56px;max-width:820px;position:relative;
+  }
+  .thinker-portrait{
+    flex:0 0 78px;width:78px;height:78px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--mustard), var(--aubergine) 85%);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:'Fraunces',serif;font-size:26px;font-weight:700;flex-shrink:0;
+  }
+  .thinker h2{font-family:'Fraunces',serif;margin:0 0 2px;font-size:21px;}
+  .thinker .dates{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--spice);margin-bottom:8px;}
+  .thinker p{font-size:14.5px;margin:0 0 8px;color:#3A2A3C;}
+  .thinker blockquote{font-style:italic;font-size:14.5px;margin:0;border-left:2px solid var(--mustard);padding-left:10px;}
+
+  section{margin:56px 0;}
+  h3.section-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--spice);margin:0 0 12px;}
+  h2.section-title{font-family:'Fraunces',serif;font-size:30px;font-weight:700;margin:0 0 18px;}
+  p{font-size:16.5px;}
+  .callout{background:#fff;border:1px solid #E4D3B8;border-radius:6px;padding:22px 24px;}
+
+  /* TOOL */
+  .kitchen{background:var(--aubergine);color:var(--cream);border-radius:12px;padding:38px 30px 44px;}
+  .kitchen .section-label{color:var(--mustard);}
+  .kitchen h2.section-title{color:var(--cream);}
+  .kitchen-intro{color:#D8C6DA;font-size:15px;margin-bottom:28px;}
+
+  .flavor-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start;}
+  @media(max-width:680px){.flavor-layout{grid-template-columns:1fr;}}
+
+  .sliders{display:flex;flex-direction:column;gap:20px;}
+  .slider-block label{
+    display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;color:var(--mustard);
+  }
+  .slider-block .val{color:var(--cream);font-weight:600;}
+  input[type=range]{
+    width:100%;accent-color:var(--spice);height:6px;
+  }
+  .slider-desc{font-size:13px;color:#C9B4CC;margin-top:6px;}
+
+  svg#radar{display:block;margin:0 auto;}
+
+  .additions{margin-top:30px;}
+  .add-field{margin-bottom:16px;}
+  .add-field label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mustard);display:block;margin-bottom:6px;}
+  textarea{
+    width:100%;min-height:64px;background:#2B1730;border:1px solid #5A3F5D;border-radius:6px;
+    color:var(--cream);font-family:'Source Serif 4',serif;font-size:14.5px;padding:10px 12px;resize:vertical;
+  }
+  textarea::placeholder{color:#8E7590;}
+  textarea:focus{outline:2px solid var(--mustard);}
+
+  .btn-row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
+  button{font-family:'IBM Plex Mono',monospace;font-size:13px;border:none;border-radius:6px;padding:12px 20px;cursor:pointer;}
+  .btn-primary{background:var(--mustard);color:var(--aubergine);font-weight:700;}
+  .btn-secondary{background:transparent;color:#D8C6DA;border:1px solid #5A3F5D;}
+
+  .artifact-preview{
+    display:none;margin-top:22px;background:var(--cream);color:var(--ink);border-radius:8px;
+    padding:20px 22px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;white-space:pre-wrap;line-height:1.7;
+  }
+
+  footer{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--spice);margin-top:60px;}
+</style>
+</head>
+<body>
+
+<div class="border-strip"></div>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Tutorial 4 · Human Capacity: Creativity</div>
+    <h1>The Creative Kitchen</h1>
+    <p class="lede">AI can chop the vegetables. You decide the flavour profile, the presentation, and the emotional impact of the final dish.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="thinker">
+    <div class="thinker-portrait">CA</div>
+    <div>
+      <h2>Chinua Achebe</h2>
+      <div class="dates">1930 – 2013 · Novelist, essayist, "Father of African literature"</div>
+      <p>Achebe wrote <em>Things Fall Apart</em> partly as a reply to the flattened, single-story depictions of Africa in Western fiction. He argued for a literature rooted in specificity — real names, real proverbs, real textures of Igbo life — rather than the generic, exoticised version outsiders had settled for.</p>
+      <blockquote>Until the lion tells his own story, the hunter will always be the hero.</blockquote>
+    </div>
+  </div>
+
+  <section>
+    <h3 class="section-label">Why this matters</h3>
+    <h2 class="section-title">AI's ingredients are the average of everyone's story</h2>
+    <div class="callout">
+      <p style="margin:0 0 12px;">AI is trained on the most common patterns in its data — which means its default creative output tends toward the generic "hunter's version": technically competent, broadly appealing, and missing the specific texture that makes work feel like it came from somewhere, from someone.</p>
+      <p style="margin:0;">True creativity isn't about generating more ideas faster. It's the human act of synthesis — forging surprising connections and infusing them with the emotion, risk, and specificity that make work resonate, the way Achebe insisted African stories be told by Africans, in their own idiom.</p>
+    </div>
+  </section>
+
+  <section class="kitchen">
+    <h3 class="section-label">Try it</h3>
+    <h2 class="section-title">The Flavor Audit</h2>
+    <p class="kitchen-intro">Bring up a piece of AI-assisted creative work — an essay, a presentation, a story. Rate it on the four flavours below, then use the gaps to plan your additions.</p>
+
+    <div class="flavor-layout">
+      <div class="sliders">
+        <div class="slider-block">
+          <label>Intellect (structure/logic) <span class="val" id="v-intellect">3</span></label>
+          <input type="range" min="1" max="5" value="3" id="s-intellect" oninput="updateChart()">
+          <div class="slider-desc">The core idea, the logic, the sharp foundation.</div>
+        </div>
+        <div class="slider-block">
+          <label>Emotion (heart/empathy) <span class="val" id="v-emotion">3</span></label>
+          <input type="range" min="1" max="5" value="3" id="s-emotion" oninput="updateChart()">
+          <div class="slider-desc">Does the audience feel why this matters?</div>
+        </div>
+        <div class="slider-block">
+          <label>Aesthetic (style/voice) <span class="val" id="v-aesthetic">3</span></label>
+          <input type="range" min="1" max="5" value="3" id="s-aesthetic" oninput="updateChart()">
+          <div class="slider-desc">The unique voice, the sensory detail.</div>
+        </div>
+        <div class="slider-block">
+          <label>Surprise (originality/risk) <span class="val" id="v-surprise">3</span></label>
+          <input type="range" min="1" max="5" value="3" id="s-surprise" oninput="updateChart()">
+          <div class="slider-desc">The "aha" moment AI rarely takes the risk to offer.</div>
+        </div>
+      </div>
+      <svg id="radar" width="260" height="260" viewBox="0 0 260 260"></svg>
+    </div>
+
+    <div class="additions">
+      <div class="add-field">
+        <label>Chef's addition — to boost emotion</label>
+        <textarea placeholder="What will you add?"></textarea>
+      </div>
+      <div class="add-field">
+        <label>Chef's addition — to boost aesthetic</label>
+        <textarea placeholder="What will you add?"></textarea>
+      </div>
+      <div class="add-field">
+        <label>Chef's addition — to boost surprise</label>
+        <textarea placeholder="What will you add?"></textarea>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="buildArtifact()">Compile my recipe card</button>
+      <button class="btn-secondary" onclick="clearAll()">Reset</button>
+    </div>
+    <div class="artifact-preview" id="artifact"></div>
+  </section>
+
+  <section>
+    <h3 class="section-label">Your artifact</h3>
+    <h2 class="section-title">What you submit</h2>
+    <p>Submit your before/after: the original AI draft, your Flavor Audit ratings, and the revised version with your additions highlighted. That contrast is the evidence of your creative judgment at work.</p>
+  </section>
+
+</div>
+
+<footer>Human Wisdom for the Age of AI · UWC Edition · Tutorial 4 of 6</footer>
+
+<script>
+const dims = ['intellect','emotion','aesthetic','surprise'];
+function polarPoint(cx, cy, r, angleDeg){
+  const a = (angleDeg - 90) * Math.PI/180;
+  return [cx + r*Math.cos(a), cy + r*Math.sin(a)];
+}
+function updateChart(){
+  const cx=130, cy=130, maxR=95;
+  const vals = dims.map(d => parseInt(document.getElementById('s-'+d).value));
+  dims.forEach(d => document.getElementById('v-'+d).textContent = document.getElementById('s-'+d).value);
+
+  let svg = `<g stroke="#5A3F5D" stroke-width="1" fill="none">`;
+  for(let ring=1; ring<=5; ring++){
+    const r = maxR*ring/5;
+    let pts = dims.map((d,i)=>polarPoint(cx,cy,r,i*90).join(',')).join(' ');
+    svg += `<polygon points="${pts}" opacity="${ring===5?0.9:0.35}"/>`;
+  }
+  dims.forEach((d,i)=>{
+    const [x,y] = polarPoint(cx,cy,maxR,i*90);
+    svg += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;
+  });
+  svg += `</g>`;
+
+  const dataPts = vals.map((v,i)=>polarPoint(cx,cy,maxR*v/5,i*90).join(',')).join(' ');
+  svg += `<polygon points="${dataPts}" fill="#E0A63A" opacity="0.45" stroke="#E0A63A" stroke-width="2"/>`;
+  vals.forEach((v,i)=>{
+    const [x,y] = polarPoint(cx,cy,maxR*v/5,i*90);
+    svg += `<circle cx="${x}" cy="${y}" r="4" fill="#FAF3E7" stroke="#C1622B" stroke-width="2"/>`;
+  });
+
+  const labels = ['INTELLECT','EMOTION','AESTHETIC','SURPRISE'];
+  labels.forEach((l,i)=>{
+    const [x,y] = polarPoint(cx,cy,maxR+22,i*90);
+    svg += `<text x="${x}" y="${y}" fill="#FAF3E7" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" dominant-baseline="middle">${l}</text>`;
+  });
+
+  document.getElementById('radar').innerHTML = svg;
+}
+function buildArtifact(){
+  const vals = dims.map(d => document.getElementById('s-'+d).value);
+  const adds = document.querySelectorAll('.additions textarea');
+  const addLabels = ['To boost emotion','To boost aesthetic','To boost surprise'];
+  let out = "THE FLAVOR AUDIT — recipe card\n" + "=".repeat(34) + "\n\n";
+  out += `Intellect: ${vals[0]}/5\nEmotion:   ${vals[1]}/5\nAesthetic: ${vals[2]}/5\nSurprise:  ${vals[3]}/5\n\nCHEF'S ADDITIONS\n`;
+  adds.forEach((t,i)=>{ out += addLabels[i]+": " + (t.value.trim() || "(not yet completed)") + "\n"; });
+  const box = document.getElementById('artifact');
+  box.style.display='block';
+  box.textContent = out;
+}
+function clearAll(){
+  dims.forEach(d=>{ document.getElementById('s-'+d).value=3; });
+  document.querySelectorAll('.additions textarea').forEach(t=>t.value='');
+  updateChart();
+  document.getElementById('artifact').style.display='none';
+}
+updateChart();
+</script>
+
+</body>
+</html>

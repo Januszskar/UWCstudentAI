@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guiding Principles — Ethics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#DDC9A3;
+    --sand-light:#EFE3C6;
+    --lapis:#1F4E5F;
+    --gold:#B8925A;
+    --basalt:#2B2620;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--sand-light);color:var(--basalt);font-family:'Source Serif 4',serif;line-height:1.62;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 28px 100px;}
+
+  .hero{
+    background:var(--basalt);
+    color:var(--sand-light);
+    padding:70px 28px 70px;
+    text-align:center;
+    position:relative;
+    border-bottom:6px solid var(--gold);
+  }
+  .hero-inner{max-width:680px;margin:0 auto;position:relative;z-index:2;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+  h1{font-family:'Cormorant',serif;font-weight:700;font-size:clamp(42px,7vw,68px);margin:0 0 18px;letter-spacing:.01em;}
+  .hero p.lede{font-size:19px;color:#E4D9BE;max-width:520px;margin:0 auto;}
+
+  .thinker{
+    display:flex;gap:22px;background:var(--sand-light);border:1px solid #CBAF7D;
+    border-left:5px solid var(--lapis);padding:24px 26px;margin:-40px auto 56px;max-width:820px;position:relative;z-index:3;
+  }
+  .thinker-portrait{
+    flex:0 0 78px;width:78px;height:78px;border-radius:2px;
+    background:linear-gradient(135deg, var(--gold), var(--lapis));
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    font-family:'Cormorant',serif;font-size:26px;font-weight:700;flex-shrink:0;
+  }
+  .thinker h2{font-family:'Cormorant',serif;margin:0 0 2px;font-size:23px;font-weight:700;}
+  .thinker .dates{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--lapis);margin-bottom:8px;}
+  .thinker p{font-size:14.5px;margin:0 0 8px;color:#3A3226;}
+  .thinker blockquote{font-style:italic;font-size:14.5px;margin:0;border-left:2px solid var(--gold);padding-left:10px;}
+
+  section{margin:56px 0;}
+  h3.section-label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--lapis);margin:0 0 12px;}
+  h2.section-title{font-family:'Cormorant',serif;font-size:32px;font-weight:700;margin:0 0 18px;}
+  p{font-size:16.5px;}
+  .callout{background:var(--sand-light);border:1px solid #CBAF7D;border-radius:2px;padding:22px 24px;}
+
+  /* THE THREE KEYS TOOL */
+  .vault{background:var(--basalt);color:var(--sand-light);border-radius:6px;padding:38px 30px 46px;}
+  .vault .section-label{color:var(--gold);}
+  .vault h2.section-title{color:var(--sand-light);}
+  .vault-intro{color:#C9BC9E;font-size:15px;margin-bottom:30px;}
+
+  .describe-field{margin-bottom:28px;}
+  .describe-field label{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px;}
+  textarea, input[type=text]{
+    width:100%;background:#1E1B15;border:1px solid #4A4030;border-radius:4px;color:var(--sand-light);
+    font-family:'Source Serif 4',serif;font-size:14.5px;padding:10px 12px;resize:vertical;
+  }
+  textarea{min-height:56px;}
+  textarea::placeholder, input::placeholder{color:#7A6E52;}
+  textarea:focus, input:focus{outline:1.5px solid var(--gold);}
+
+  .locks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px;}
+  @media(max-width:680px){.locks{grid-template-columns:1fr;}}
+
+  .lock-card{
+    border:1px solid #4A4030;border-radius:6px;padding:20px 18px;background:#211D16;
+    display:flex;flex-direction:column;align-items:center;text-align:center;transition:border-color .3s;
+  }
+  .lock-card.unlocked{border-color:var(--gold);}
+  .lock-icon{width:46px;height:56px;margin-bottom:12px;}
+  .lock-name{font-family:'Cormorant',serif;font-size:19px;font-weight:700;margin-bottom:8px;}
+  .lock-q{font-size:13px;font-style:italic;color:#B4A785;margin-bottom:12px;}
+  .lock-card textarea{min-height:70px;font-size:13.5px;}
+  .lock-status{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    margin-top:10px;color:#7A6E52;
+  }
+  .lock-card.unlocked .lock-status{color:var(--gold);}
+
+  .verdict-box{
+    margin-top:30px;padding:22px 24px;border-radius:6px;border:1px dashed #4A4030;
+    text-align:center;font-family:'IBM Plex Mono',monospace;font-size:14px;
+  }
+  .verdict-box.all-unlocked{border-color:var(--gold);color:var(--gold);}
+
+  .btn-row{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;justify-content:center;}
+  button{font-family:'IBM Plex Mono',monospace;font-size:13px;border:none;border-radius:4px;padding:12px 20px;cursor:pointer;}
+  .btn-primary{background:var(--gold);color:var(--basalt);font-weight:700;}
+  .btn-secondary{background:transparent;color:#C9BC9E;border:1px solid #4A4030;}
+
+  .artifact-preview{
+    display:none;margin-top:22px;background:var(--sand-light);color:var(--basalt);border-radius:6px;
+    padding:20px 22px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;white-space:pre-wrap;line-height:1.7;
+  }
+
+  footer{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--lapis);margin-top:60px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Tutorial 5 · Human Capacity: Ethics</div>
+    <h1>Guiding Principles</h1>
+    <p class="lede">Set firm ethical boundaries in your work with AI — to protect yourself, protect others, and protect the people who will never see the process, only the result.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="thinker">
+    <div class="thinker-portrait">Pt</div>
+    <div>
+      <h2>Ptahhotep</h2>
+      <div class="dates">c. 2400 BC · Ancient Egyptian vizier</div>
+      <p>Author of one of the oldest surviving works of ethical instruction, <em>The Maxims of Ptahhotep</em> — practical guidance on humility, honesty, self-control, and just conduct, written for people navigating power, deadlines, and temptation over four thousand years ago.</p>
+      <blockquote>Endeavour always to be gracious, that thine own conduct be without defect.</blockquote>
+    </div>
+  </div>
+
+  <section>
+    <h3 class="section-label">Why this matters</h3>
+    <h2 class="section-title">Convenience is the oldest ethical temptation there is</h2>
+    <div class="callout">
+      <p style="margin:0 0 12px;">Ptahhotep wrote for people under exactly the pressures AI now recreates: deadlines, power imbalances, the temptation to cut a corner no one will notice. His answer wasn't a long legal code — it was a small set of durable principles you could carry into any situation.</p>
+      <p style="margin:0;">Using AI ethically works the same way. You won't have time, mid-deadline, to reason through a fresh ethical framework. You need principles installed in advance — keys you already know how to check before you proceed.</p>
+    </div>
+  </section>
+
+  <section class="vault">
+    <h3 class="section-label">Try it</h3>
+    <h2 class="section-title">The Three Keys</h2>
+    <p class="vault-intro">Before you can proceed with an AI-assisted project, you need all three keys to turn. Describe your project, then work through each lock — you can only "unlock" it once you've written a real answer.</p>
+
+    <div class="describe-field">
+      <label>What are you planning to do with AI?</label>
+      <input type="text" id="project-desc" placeholder="e.g. Using AI to draft the literature review for my thesis...">
+    </div>
+
+    <div class="locks">
+      <div class="lock-card" id="lock-agency">
+        <svg class="lock-icon" viewBox="0 0 46 56"><rect x="8" y="24" width="30" height="26" rx="3" fill="none" stroke="#B8925A" stroke-width="2.5"/><path d="M14 24 V16 a9 9 0 0 1 18 0 v8" fill="none" stroke="#B8925A" stroke-width="2.5"/><circle cx="23" cy="36" r="3" fill="#B8925A"/></svg>
+        <div class="lock-name">Key 1: Agency</div>
+        <p class="lock-q">Does this project still require you to think — or does AI eliminate your role as author?</p>
+        <textarea placeholder="Your answer..." oninput="checkLock('lock-agency', this)"></textarea>
+        <div class="lock-status" id="status-lock-agency">Locked</div>
+      </div>
+      <div class="lock-card" id="lock-property">
+        <svg class="lock-icon" viewBox="0 0 46 56"><rect x="8" y="24" width="30" height="26" rx="3" fill="none" stroke="#B8925A" stroke-width="2.5"/><path d="M14 24 V16 a9 9 0 0 1 18 0 v8" fill="none" stroke="#B8925A" stroke-width="2.5"/><circle cx="23" cy="36" r="3" fill="#B8925A"/></svg>
+        <div class="lock-name">Key 2: Property</div>
+        <p class="lock-q">Does this use private information, or others' work, without permission or attribution?</p>
+        <textarea placeholder="Your answer..." oninput="checkLock('lock-property', this)"></textarea>
+        <div class="lock-status" id="status-lock-property">Locked</div>
+      </div>
+      <div class="lock-card" id="lock-rights">
+        <svg class="lock-icon" viewBox="0 0 46 56"><rect x="8" y="24" width="30" height="26" rx="3" fill="none" stroke="#B8925A" stroke-width="2.5"/><path d="M14 24 V16 a9 9 0 0 1 18 0 v8" fill="none" stroke="#B8925A" stroke-width="2.5"/><circle cx="23" cy="36" r="3" fill="#B8925A"/></svg>
+        <div class="lock-name">Key 3: Human Rights</div>
+        <p class="lock-q">Could this spread misinformation, bias, or otherwise harm people affected by it?</p>
+        <textarea placeholder="Your answer..." oninput="checkLock('lock-rights', this)"></textarea>
+        <div class="lock-status" id="status-lock-rights">Locked</div>
+      </div>
+    </div>
+
+    <div class="verdict-box" id="verdict">Fill in all three keys to see your verdict.</div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="buildArtifact()">Compile my policy note</button>
+      <button class="btn-secondary" onclick="clearAll()">Reset</button>
+    </div>
+    <div class="artifact-preview" id="artifact"></div>
+  </section>
+
+  <section>
+    <h3 class="section-label">Your artifact</h3>
+    <h2 class="section-title">What you submit</h2>
+    <p>Your project description plus your answers to all three keys form a short, personal AI-ethics statement — evidence that you reasoned through the risks before you proceeded, not after something went wrong.</p>
+  </section>
+
+</div>
+
+<footer>Human Wisdom for the Age of AI · UWC Edition · Tutorial 5 of 6</footer>
+
+<script>
+function checkLock(id, el){
+  const card = document.getElementById(id);
+  const status = document.getElementById('status-'+id);
+  if(el.value.trim().length > 8){
+    card.classList.add('unlocked');
+    status.textContent = 'Unlocked';
+  } else {
+    card.classList.remove('unlocked');
+    status.textContent = 'Locked';
+  }
+  updateVerdict();
+}
+function updateVerdict(){
+  const all = document.querySelectorAll('.lock-card');
+  const unlocked = document.querySelectorAll('.lock-card.unlocked');
+  const v = document.getElementById('verdict');
+  if(unlocked.length === all.length){
+    v.textContent = 'All three keys turn. You may proceed — with a clear conscience.';
+    v.classList.add('all-unlocked');
+  } else {
+    v.textContent = `${unlocked.length} of ${all.length} keys turned. Keep going.`;
+    v.classList.remove('all-unlocked');
+  }
+}
+function buildArtifact(){
+  const desc = document.getElementById('project-desc').value.trim();
+  const keys = ['lock-agency','lock-property','lock-rights'];
+  const labels = ['Key 1: Agency','Key 2: Property','Key 3: Human Rights'];
+  let out = "THE THREE KEYS — policy note\n" + "=".repeat(32) + "\n\n";
+  out += "PROJECT:\n" + (desc || "(not entered)") + "\n\n";
+  keys.forEach((k,i)=>{
+    const val = document.querySelector('#'+k+' textarea').value.trim();
+    out += labels[i] + "\n" + (val || "(not yet completed)") + "\n\n";
+  });
+  const allUnlocked = document.querySelectorAll('.lock-card.unlocked').length === 3;
+  out += "VERDICT: " + (allUnlocked ? "All keys turn — proceed." : "Not all keys turn yet.");
+  const box = document.getElementById('artifact');
+  box.style.display='block';
+  box.textContent = out;
+}
+function clearAll(){
+  document.getElementById('project-desc').value='';
+  document.querySelectorAll('.lock-card textarea').forEach(t=>{t.value=''; });
+  document.querySelectorAll('.lock-card').forEach(c=>c.classList.remove('unlocked'));
+  document.querySelectorAll('.lock-status').forEach(s=>s.textContent='Locked');
+  updateVerdict();
+  document.getElementById('artifact').style.display='none';
+}
+</script>
+
+</body>
+</html>
